@@ -1,0 +1,34 @@
+<template>
+    <lightning-card title="Shoot Calendar" icon-name="standard:event">
+        <div slot="actions">
+            <lightning-button-icon icon-name="utility:chevronleft"
+                alternative-text="Previous month" onclick={handlePrev}></lightning-button-icon>
+            <lightning-button-icon icon-name="utility:chevronright"
+                alternative-text="Next month" onclick={handleNext}></lightning-button-icon>
+        </div>
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-text-heading_small slds-m-bottom_small">{monthLabel}</div>
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <div class="slds-grid slds-wrap">
+                <template for:each={weekdays} for:item="day">
+                    <div key={day.name}
+                         class="slds-col slds-size_1-of-7 slds-text-align_center slds-text-title_caps slds-p-vertical_xx-small slds-theme_shade">
+                        {day.name}
+                    </div>
+                </template>
+                <template for:each={cells} for:item="cell">
+                    <div key={cell.key}
+                         class="slds-col slds-size_1-of-7 slds-border_bottom slds-border_right slds-p-around_xx-small"
+                         style="min-height:70px">
+                        <div class="slds-text-title slds-text-color_weak">{cell.label}</div>
+                        <template for:each={cell.events} for:item="ev">
+                            <div key={ev.id} class="slds-badge slds-theme_info slds-m-top_xx-small">{ev.label}</div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>
